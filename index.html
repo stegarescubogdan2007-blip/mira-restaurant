@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira – Fine dining Iași</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: liniștit, sigur pe el, scump – vorbește puțin, fiecare cuvânt cântărește.
+   IDEA: farfuria privită de sus, ca într-un catalog de galerie de artă; spațiul gol e luxul.
+   PICTURE: farfurii abstracte generate (ceramică, sosuri, ierburi), una uriașă care se rotește lent în hero.
+   COLOUR and TYPE: piatră albă și negru adânc, un singur accent persimon; Instrument Serif uriaș + Inter subțire.
+   LAYOUT: 7 pagini pe hash, tranziție cortină, numele restaurantului ca poster, totul stivuit sub 600px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f1ec,#0d0d0c);--ink:light-dark(#121211,#efece6);--mute:light-dark(#77736b,#8f8b83);
+--line:light-dark(#dcd8d0,#262523);--soft:light-dark(#e9e6df,#171715);--dark:#0d0d0c;--light:#efece6;--acc:#ff5a36;
+--ease:cubic-bezier(.7,0,.2,1);--out:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(48px,8vw,112px)}h2{font-size:clamp(38px,5vw,68px)}h3{font-size:clamp(24px,2.4vw,32px)}
+em{font-style:italic}
+p{margin:0 0 1em;max-width:58ch}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding:clamp(72px,10vw,160px) max(5vw,20px)}
+.dk{background:var(--dark);color:var(--light)}.dk .mute{color:#8f8b83}.dk .line{border-color:#262523}
+.mute{color:var(--mute)}
+.lbl{font-size:13px;font-weight:500;color:var(--mute);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.lbl::before{content:"";width:28px;height:1px;background:currentColor}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 30px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 15px Inter,sans-serif;border:0;cursor:pointer;overflow:hidden;transition:transform .3s var(--out)}
+.btn span{position:relative;z-index:1}
+.btn::after{content:"";position:absolute;inset:0;background:var(--acc);transform:translateY(101%);transition:transform .5s var(--ease);border-radius:inherit}
+.btn:hover::after{transform:none}.btn:hover{color:#fff}
+.btn.lt{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}
+.dk .btn:not(.lt){background:var(--light);color:var(--dark)}.dk .btn:hover{color:#fff}
+.arw{width:18px;height:18px;position:relative;z-index:1;transition:transform .4s var(--out)}.btn:hover .arw{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+/* intro + cortină */
+.intro{position:fixed;inset:0;z-index:100;background:var(--dark);color:var(--light);display:grid;place-items:center;transition:transform 1s var(--ease)}
+.intro.go{transform:translateY(-100%)}
+.intro b{font:400 clamp(72px,16vw,200px)/1 "Instrument Serif",serif;display:flex;overflow:hidden}
+.intro b i{font-style:normal;display:block;transform:translateY(110%);animation:up .9s var(--out) forwards}
+.curtain{position:fixed;inset:0;z-index:90;background:var(--dark);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
+.curtain.in{transition:transform .55s var(--ease);transform:scaleY(1)}
+.curtain.out{transition:transform .55s var(--ease);transform:scaleY(0);transform-origin:top}
+@keyframes up{to{transform:none}}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;mix-blend-mode:difference;color:#fff}
+.nav{display:flex;align-items:center;gap:24px;padding:22px max(5vw,20px)}
+.logo{font:400 30px/1 "Instrument Serif",serif}
+.links{display:flex;gap:30px;margin:0 auto;font-size:14px}
+.links a{position:relative;padding:8px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1);transform-origin:left}
+.nres{font-size:14px;padding:10px 20px;border:1px solid #fff;border-radius:999px}
+.burger{display:none;background:none;border:0;color:inherit;margin-left:auto;font:500 14px Inter,sans-serif;min-height:44px;cursor:pointer}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--dark);color:var(--light);display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,24px);clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease)}
+.mnav.open{clip-path:inset(0)}
+.mnav a{font:400 clamp(44px,11vw,64px)/1.15 "Instrument Serif",serif}
+.mnav .x{position:absolute;top:22px;right:max(5vw,20px);background:none;border:0;color:inherit;font:500 14px Inter;min-height:44px;cursor:pointer}
+@media(max-width:900px){.links,.nres{display:none}.burger{display:block}}
+/* views */
+.view{display:none}.view.on{display:block}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
+.rv.in{opacity:1;transform:none}
+.split-t .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.split-t .w>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--out)}
+.split-t.in .w>span{transform:none}
+/* hero */
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:110px max(5vw,20px) 40px;position:relative;overflow:hidden}
+.hero .plate{position:absolute;right:-8vw;top:50%;width:min(72vw,860px);aspect-ratio:1;translate:0 -50%;pointer-events:none}
+.hero .plate>div{width:100%;height:100%;transition:transform 1.2s var(--out)}
+.hero .plate svg{width:100%;height:100%;display:block;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.name{font:400 clamp(110px,24vw,380px)/.8 "Instrument Serif",serif;letter-spacing:-.04em;margin:0;position:relative;align-self:end}
+.name em{color:var(--acc)}
+.hbot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;margin-top:34px;position:relative}
+.hbot p{font-size:18px;max-width:36ch;margin:0}
+.scroll-hint{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:44px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:drip 2s var(--ease) infinite}
+@keyframes drip{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(max-width:700px){.hero .plate{width:120vw;right:-50vw;top:36%}.hbot{grid-template-columns:minmax(0,1fr)}.scroll-hint{display:none}}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:22px 0;white-space:nowrap}
+.mq div{display:inline-flex;gap:48px;animation:mq 40s linear infinite;font:400 clamp(28px,3.4vw,48px)/1 "Instrument Serif",serif;padding-right:48px}
+.mq span:nth-child(even){color:var(--acc);font-style:italic}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* layouts */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
+.lead{font:400 clamp(30px,3.6vw,52px)/1.12 "Instrument Serif",serif;max-width:22ch;margin:0}
+.lead em{color:var(--mute)}
+.img{overflow:hidden;border-radius:4px;position:relative;background:var(--soft)}
+.img svg{width:100%;height:100%;display:block;transition:transform 1.4s var(--out)}
+.img:hover svg{transform:scale(1.05)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:56px}
+.stats div{padding:28px 20px 0 0}
+.stats b{display:block;font:400 clamp(40px,5vw,72px)/1 "Instrument Serif",serif;margin-bottom:8px}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.dishes article:nth-child(2){margin-top:80px}
+.dishes .img{aspect-ratio:4/5}
+.dishes h3{margin:22px 0 6px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}.dishes{grid-template-columns:minmax(0,1fr)}.dishes article:nth-child(2){margin-top:0}.stats{grid-template-columns:minmax(0,1fr)}}
+.big-cta{text-align:center}
+.big-cta h2{font-size:clamp(52px,9vw,140px);margin-bottom:40px}
+.big-cta h2 em{color:var(--acc)}
+/* insta */
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ig a{aspect-ratio:1;display:block}
+@media(max-width:700px){.ig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* page head */
+.ph.wrap{max-width:calc(1320px + 2*max(5vw,20px))}
+.ph{padding:clamp(150px,18vw,240px) max(5vw,20px) clamp(50px,6vw,90px)}
+.ph h1{font-size:clamp(64px,12vw,180px);line-height:.9;letter-spacing:-.03em}
+.ph p{font-size:18px;margin-top:30px}
+/* menu */
+.tabs{display:flex;gap:32px;border-bottom:1px solid var(--line);margin-bottom:10px;overflow-x:auto}
+.tabs button{background:none;border:0;color:var(--mute);font:400 16px Inter,sans-serif;padding:18px 0;cursor:pointer;position:relative;flex:none;min-height:44px}
+.tabs button[aria-pressed=true]{color:var(--ink)}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink)}
+.course{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:24px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--out)}
+.course:hover{padding-left:14px}
+.course .k{font:italic 400 22px "Instrument Serif",serif;color:var(--mute)}
+.course h3{font-size:clamp(28px,3vw,40px)}
+.course p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.course .pr{font-size:15px;white-space:nowrap}
+@media(max-width:600px){.course{grid-template-columns:minmax(0,1fr) auto}.course .k{grid-column:1/-1}}
+.peek{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;z-index:40;pointer-events:none;border-radius:4px;overflow:hidden;opacity:0;scale:.6;transition:opacity .35s,scale .5s var(--out)}
+.peek.on{opacity:1;scale:1}.peek svg{width:100%;height:100%;display:block}
+@media(hover:none){.peek{display:none}}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:60px}
+.pair div{background:var(--bg);padding:32px}
+.pair b{display:block;font:400 44px/1 "Instrument Serif",serif;margin:8px 0}
+@media(max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}}
+/* gallery carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,20px) 20px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car figure{flex:0 0 min(78vw,520px);margin:0;scroll-snap-align:center}
+.car figure:nth-child(3n+2){flex-basis:min(78vw,380px)}
+.car .img{aspect-ratio:4/5}
+.car figcaption{display:flex;justify-content:space-between;margin-top:14px;font-size:14px}
+.cnav{display:flex;gap:10px;justify-content:flex-end;padding:0 max(5vw,20px) 30px}
+.cnav button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-size:20px;transition:background .3s,color .3s}
+.cnav button:hover{background:var(--ink);color:var(--bg)}
+.gg{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.gg .img:nth-child(1){grid-column:1/8;aspect-ratio:16/10}.gg .img:nth-child(2){grid-column:8/13;aspect-ratio:4/5;margin-top:120px}
+.gg .img:nth-child(3){grid-column:3/7;aspect-ratio:1}.gg .img:nth-child(4){grid-column:7/12;aspect-ratio:4/3}
+@media(max-width:700px){.gg .img{grid-column:1/-1!important;margin:0!important}}
+/* events */
+.ev{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:30px;align-items:center;padding:40px 0;border-top:1px solid #262523}
+.ev .d{font:400 64px/.9 "Instrument Serif",serif}.ev .d small{display:block;font:400 14px Inter;color:#8f8b83;margin-top:10px}
+.ev p{color:#8f8b83;margin:10px 0 0}
+@media(max-width:800px){.ev{grid-template-columns:minmax(0,1fr);gap:14px}.ev .d{font-size:48px}}
+/* rezervare */
+.steps{display:flex;gap:8px;margin-bottom:50px}
+.steps i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.steps i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.steps i.on::after{transform:none}
+.step{display:none}.step.on{display:block;animation:fade .7s var(--out)}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.q{font:400 clamp(26px,2.6vw,36px)/1.1 "Instrument Serif",serif;margin:0 0 20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.chips button{min-height:52px;min-width:64px;padding:8px 18px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;font:400 15px Inter,sans-serif;cursor:pointer;transition:all .3s;line-height:1.2}
+.chips button small{display:block;font-size:11px;color:var(--mute)}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true] small{color:inherit;opacity:.7}
+.chips button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.stepper{display:inline-flex;align-items:center;gap:26px;margin-bottom:44px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.stepper output{font:400 56px/1 "Instrument Serif",serif;min-width:1.2em;text-align:center}
+.fld{position:relative;margin-bottom:28px}
+.fld input,.fld textarea{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:400 18px Inter,sans-serif;padding:26px 0 10px;border-radius:0;transition:border-color .3s}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input:focus,.fld textarea:focus{outline:0;border-color:var(--ink)}
+.fld label{position:absolute;left:0;top:26px;color:var(--mute);transition:all .35s var(--out);pointer-events:none}
+.fld input:focus+label,.fld input:not(:placeholder-shown)+label,.fld textarea:focus+label,.fld textarea:not(:placeholder-shown)+label{top:0;font-size:12px}
+.fld .err{color:var(--acc);font-size:13px;display:block;min-height:18px;margin-top:6px}
+.sum{border:1px solid var(--line);padding:30px;margin-bottom:30px}
+.sum b{font:400 30px/1.2 "Instrument Serif",serif;display:block}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.rinfo{position:sticky;top:120px}
+.hrs{width:100%;border-collapse:collapse;font-size:15px}
+.hrs td{padding:14px 0;border-bottom:1px solid var(--line)}.hrs td:last-child{text-align:right;white-space:nowrap}
+.dk .hrs td{border-color:#262523}
+/* footer */
+footer{background:var(--dark);color:var(--light);padding:90px max(5vw,20px) 30px;overflow:hidden}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;font-size:15px}
+.fgrid a{display:block;padding:5px 0;color:#8f8b83;transition:color .3s}.fgrid a:hover{color:#fff}
+.fgrid h4{font:500 13px Inter;margin:0 0 14px;color:#fff}
+.fname{font:400 clamp(120px,30vw,460px)/.78 "Instrument Serif",serif;letter-spacing:-.05em;margin:70px 0 30px;white-space:nowrap}
+.fname em{color:var(--acc)}
+.demo{font-size:13px;color:#6b6862;border-top:1px solid #262523;padding-top:20px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fgrid>:first-child{grid-column:1/-1}}
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;z-index:200;pointer-events:none;transition:width .35s var(--out),height .35s var(--out),margin .35s var(--out)}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+@media(hover:none),(pointer:coarse){.cur{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.split-t .w>span{transform:none}.intro{display:none}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro" aria-hidden="true"><b><i style="animation-delay:.1s">M</i><i style="animation-delay:.18s">i</i><i style="animation-delay:.26s">r</i><i style="animation-delay:.34s">a</i></b></div>
+<div class="curtain" id="curtain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+
+<header>
+ <div class="nav">
+  <a class="logo" href="#acasa">Mira</a>
+  <nav class="links" id="links"><a href="#meniu">Meniu</a><a href="#despre">Despre</a><a href="#galerie">Galerie</a><a href="#evenimente">Evenimente</a><a href="#contact">Contact</a></nav>
+  <a class="nres" href="#rezervari">Rezervă</a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="mnav">Meniu +</button>
+ </div>
+</header>
+<div class="mnav" id="mnav" aria-label="Navigare">
+ <button class="x" id="mx">Închide ×</button>
+ <a href="#acasa">Acasă</a><a href="#meniu">Meniu</a><a href="#despre">Despre</a><a href="#galerie">Galerie</a><a href="#evenimente">Evenimente</a><a href="#rezervari">Rezervă</a><a href="#contact">Contact</a>
+</div>
+
+<main>
+<!-- ACASĂ -->
+<section class="view" id="v-acasa">
+ <div class="hero">
+  <div class="plate"><div id="hplate"></div></div>
+  <h1 class="name split-t" data-split>Mira<em>.</em></h1>
+  <div class="hbot">
+   <p class="rv">Bucătărie românească contemporană. Opt momente, 28 de locuri, un singur serviciu pe seară.</p>
+   <div class="row rv"><a class="btn" href="#rezervari"><span>Rezervă o seară</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><div class="scroll-hint"><i></i>Derulează</div></div>
+  </div>
+ </div>
+ <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+ <div class="band"><div class="wrap two">
+  <div>
+   <div class="lbl rv">Filozofie</div>
+   <p class="lead split-t" data-split>Gătim ce crește în jurul nostru, în anotimpul lui, și nimic în plus.</p>
+  </div>
+  <div class="rv">
+   <p>Mira lucrează cu peste 20 de mici producători din Moldova: ciuperci de pădure din Neamț, brânzeturi maturate în Bucovina, pește din lacurile de la Hârlău. Meniul se schimbă de patru ori pe an.</p>
+   <p class="mute">Bucătăria e deschisă spre sală, iar fiecare farfurie e adusă și explicată de bucătarul care a gătit-o.</p>
+   <div class="stats"><div><b>8</b><span class="mute">momente</span></div><div><b>28</b><span class="mute">de locuri</span></div><div><b>4</b><span class="mute">meniuri pe an</span></div></div>
+  </div>
+ </div></div>
+
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:60px">
+   <div><div class="lbl rv">Iarna 2026</div><h2 class="split-t" data-split>Din meniul de sezon</h2></div>
+   <a class="btn lt rv" href="#meniu"><span>Meniul complet</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="dishes" id="dishes"></div>
+ </div></div>
+
+ <div class="band dk"><div class="wrap two">
+  <div class="img rv" style="aspect-ratio:1" id="chefimg"></div>
+  <div>
+   <div class="lbl rv">Bucătarul</div>
+   <p class="lead split-t" data-split>„Vreau ca un ingredient simplu să pară că îl guști prima dată.”</p>
+   <p class="rv mute" style="margin-top:30px">Chef Ana Rusu a lucrat la Copenhaga și Lyon înainte să revină în Iași. Citatul și bucătarul sunt inventate, pentru demonstrație.</p>
+   <a class="btn lt rv" href="#despre" style="margin-top:14px"><span>Povestea noastră</span></a>
+  </div>
+ </div></div>
+
+ <div class="band"><div class="wrap">
+  <div class="row" style="justify-content:space-between;align-items:end;margin-bottom:40px"><h2 class="split-t" data-split>@mira.iasi</h2><span class="mute rv">Urmărește sezonul pe Instagram</span></div>
+  <div class="ig" id="ig"></div>
+ </div></div>
+
+ <div class="band big-cta" style="padding-top:0"><div class="wrap">
+  <h2 class="split-t" data-split>O masă, <em>o seară</em></h2>
+  <a class="btn rv" href="#rezervari"><span>Rezervă acum</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+ </div></div>
+</section>
+
+<!-- MENIU -->
+<section class="view" id="v-meniu">
+ <div class="ph wrap"><div class="lbl rv">Iarna 2026</div><h1 class="split-t" data-split>Meniu</h1><p class="rv mute">Meniul de degustare se servește la toată masa. Spune-ne la rezervare dacă ai alergii sau restricții și adaptăm fiecare moment.</p></div>
+ <div class="band" style="padding-top:0"><div class="wrap">
+  <div class="tabs" id="tabs" role="toolbar" aria-label="Secțiuni meniu"></div>
+  <div id="mlist"></div>
+  <div class="pair rv">
+   <div><span class="mute">Meniu de degustare</span><b>690 lei</b><span class="mute">de persoană, 8 momente</span></div>
+   <div><span class="mute">Vinuri asortate</span><b>420 lei</b><span class="mute">6 pahare din Moldova</span></div>
+   <div><span class="mute">Asortare fără alcool</span><b>220 lei</b><span class="mute">sucuri și fermentate de casă</span></div>
+  </div>
+  <p class="mute" style="font-size:13px;margin-top:20px">Prețuri demonstrative. Taxa de serviciu nu este inclusă.</p>
+ </div></div>
+</section>
+
+<!-- DESPRE -->
+<section class="view" id="v-despre">
+ <div class="ph wrap"><div class="lbl rv">Despre</div><h1 class="split-t" data-split>Mai puțin, <em>mai bine</em></h1></div>
+ <div class="band" style="padding-top:0"><div class="wrap two">
+  <div class="img rv" style="aspect-ratio:4/5" id="ab1"></div>
+  <div>
+   <p class="lead split-t" data-split>Am deschis Mira în 2024 într-o fostă tipografie din centrul Iașului.</p>
+   <p class="rv" style="margin-top:30px">Am păstrat zidurile de cărămidă și tavanul înalt și am adus o singură masă lungă de stejar, cu 28 de locuri. Fiecare seară începe la 19:00, pentru toți oaspeții deodată.</p>
+   <p class="rv mute">Nu avem meniu à la carte la cină. Avem un singur meniu, gândit de la început până la sfârșit ca o poveste despre anotimp.</p>
+  </div>
+ </div></div>
+ <div class="band dk"><div class="wrap">
+  <div class="lbl rv">Valorile noastre</div>
+  <div class="pair rv" style="margin-top:20px;background:#262523;border-color:#262523" id="values"></div>
+ </div></div>
+</section>
+
+<!-- GALERIE -->
+<section class="view" id="v-galerie">
+ <div class="ph wrap"><div class="lbl rv">Galerie</div><h1 class="split-t" data-split>Sezonul, <em>în farfurie</em></h1></div>
+ <div class="cnav"><button id="cp" aria-label="Imaginea anterioară">←</button><button id="cn" aria-label="Imaginea următoare">→</button></div>
+ <div class="car" id="car" tabindex="0" aria-label="Galerie preparate"></div>
+ <div class="band"><div class="wrap gg" id="gg"></div></div>
+</section>
+
+<!-- EVENIMENTE -->
+<section class="view" id="v-evenimente">
+ <div class="dk">
+  <div class="ph wrap"><div class="lbl rv">Evenimente</div><h1 class="split-t" data-split>Seri <em>rare</em></h1><p class="rv mute">Cine cu bucătari invitați, degustări cu vinificatori și sala întreagă pentru evenimentul tău privat.</p></div>
+  <div class="band" style="padding-top:0"><div class="wrap" id="evlist"></div></div>
+ </div>
+ <div class="band"><div class="wrap two">
+  <div><div class="lbl rv">Privat</div><h2 class="split-t" data-split>Toată masa, doar pentru voi</h2></div>
+  <div class="rv"><p>Pentru grupuri între 12 și 28 de persoane rezervăm întreaga sală. Meniul se gândește împreună cu bucătarul. Potrivit pentru cine de firmă, logodne și aniversări.</p><a class="btn" href="#rezervari"><span>Cere o ofertă</span></a></div>
+ </div></div>
+</section>
+
+<!-- REZERVĂRI -->
+<section class="view" id="v-rezervari">
+ <div class="ph wrap"><div class="lbl rv">Rezervări</div><h1 class="split-t" data-split>Rezervă <em>o seară</em></h1></div>
+ <div class="band" style="padding-top:0"><div class="wrap two" style="align-items:start">
+  <form id="res" novalidate>
+   <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+   <div class="step on" data-s="1">
+    <p class="q">Câte persoane?</p>
+    <div class="stepper"><button type="button" id="minus" aria-label="Mai puține persoane">−</button><output id="ppl" aria-live="polite">2</output><button type="button" id="plus" aria-label="Mai multe persoane">+</button></div>
+    <p class="q">În ce zi?</p>
+    <div class="chips" id="days" role="group" aria-label="Alege ziua"></div>
+    <p class="q">La ce oră?</p>
+    <div class="chips" id="hours" role="group" aria-label="Alege ora"></div>
+    <span class="fld"><span class="err" id="e1"></span></span>
+    <button class="btn" type="button" id="next1"><span>Continuă</span><svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+   </div>
+   <div class="step" data-s="2">
+    <div class="sum"><span class="mute">Rezervarea ta</span><b id="sum1"></b></div>
+    <div class="fld"><input id="f-name" placeholder=" " autocomplete="name"><label for="f-name">Nume complet</label><span class="err"></span></div>
+    <div class="fld"><input id="f-tel" type="tel" placeholder=" " autocomplete="tel"><label for="f-tel">Telefon</label><span class="err"></span></div>
+    <div class="fld"><input id="f-mail" type="email" placeholder=" " autocomplete="email"><label for="f-mail">E-mail</label><span class="err"></span></div>
+    <div class="fld"><textarea id="f-note" placeholder=" "></textarea><label for="f-note">Alergii, restricții, ocazie (opțional)</label></div>
+    <div class="row"><button class="btn lt" type="button" id="back2"><span>Înapoi</span></button><button class="btn" type="submit"><span>Confirmă rezervarea</span></button></div>
+    <p class="mute" style="font-size:13px;margin-top:16px">Demo: datele nu sunt trimise nicăieri.</p>
+   </div>
+   <div class="step" data-s="3" role="status" aria-live="polite">
+    <p class="q" style="font-size:clamp(40px,5vw,64px)">Mulțumim, <em id="okname"></em>.</p>
+    <div class="sum"><span class="mute">Te așteptăm</span><b id="sum2"></b></div>
+    <p>Vei primi confirmarea pe e-mail la <span id="okmail"></span>. Cu 24 de ore înainte te sunăm să confirmăm.</p>
+    <button class="btn lt" type="button" id="again"><span>Altă rezervare</span></button>
+   </div>
+  </form>
+  <aside class="rinfo rv">
+   <div class="lbl">Bine de știut</div>
+   <table class="hrs"><tbody><tr><td>Miercuri – Sâmbătă</td><td>19:00 – 23:30</td></tr><tr><td>Duminică</td><td>13:00 – 17:00</td></tr><tr><td>Luni, Marți</td><td>Închis</td></tr></tbody></table>
+   <p class="mute" style="margin-top:24px;font-size:15px">Pentru grupuri de peste 8 persoane sau anulări cu mai puțin de 48 de ore înainte, sună-ne la <span style="white-space:nowrap;color:var(--ink)">0232 000 000</span>.</p>
+  </aside>
+ </div></div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="v-contact">
+ <div class="ph wrap"><div class="lbl rv">Contact</div><h1 class="split-t" data-split>Ne vedem <em>la masă</em></h1></div>
+ <div class="band" style="padding-top:0"><div class="wrap two" style="align-items:start">
+  <div class="rv">
+   <div class="lbl">Adresă</div><p class="lead" style="margin-bottom:40px">Str. Cuza Vodă 00<br>Iași, România</p>
+   <div class="lbl">Rezervări</div><p style="font-size:20px"><a href="tel:+40232000000">0232 000 000</a><br><a href="mailto:masa@mira-iasi.ro">masa@mira-iasi.ro</a></p>
+   <p class="mute" style="font-size:13px">Adresă, telefon și e-mail inventate.</p>
+  </div>
+  <div class="rv">
+   <div class="img" style="aspect-ratio:4/3"><svg viewBox="0 0 400 300" role="img" aria-label="Hartă schematică a centrului Iașului cu locația Mira"><rect width="400" height="300" style="fill:var(--soft)"/><g style="stroke:var(--line)" fill="none" stroke-width="10"><path d="M-10 70h420M-10 190h420M90-10v320M250-10v320M-10 300 400 20"/></g><g style="stroke:var(--line)" fill="none" stroke-width="2"><circle cx="250" cy="190" r="40"/><circle cx="250" cy="190" r="70"/></g><circle cx="250" cy="190" r="7" fill="#ff5a36"/><circle cx="250" cy="190" r="16" fill="#ff5a36" opacity=".25"><animate attributeName="r" values="8;22;8" dur="2.4s" repeatCount="indefinite"/></circle><text x="266" y="184" font-family="Instrument Serif" font-size="22" style="fill:var(--ink)">Mira</text><text x="12" y="62" font-family="Inter" font-size="11" style="fill:var(--mute)">Str. Cuza Vodă</text></svg></div>
+   <table class="hrs" style="margin-top:30px"><tbody><tr><td>Miercuri – Sâmbătă</td><td>19:00 – 23:30</td></tr><tr><td>Duminică</td><td>13:00 – 17:00</td></tr><tr><td>Luni, Marți</td><td>Închis</td></tr></tbody></table>
+  </div>
+ </div></div>
+</section>
+</main>
+
+<footer>
+ <div class="fgrid">
+  <div><p style="font:400 30px/1.15 'Instrument Serif',serif;max-width:16ch">Bucătărie românească contemporană, în Iași.</p></div>
+  <div><h4>Restaurant</h4><a href="#meniu">Meniu</a><a href="#despre">Despre</a><a href="#galerie">Galerie</a></div>
+  <div><h4>Vizită</h4><a href="#rezervari">Rezervări</a><a href="#evenimente">Evenimente</a><a href="#contact">Contact</a></div>
+  <div><h4>Social</h4><a href="#acasa">Instagram</a><a href="#acasa">TikTok</a><a href="#acasa">Facebook</a></div>
+ </div>
+ <div class="fname" aria-hidden="true">Mira<em>.</em></div>
+ <div class="demo"><span>Mira este un restaurant fictiv. Site demonstrativ: nume, persoane, adresă și prețuri inventate.</span><span>© 2026 Mira</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const arrow='<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>';
+
+// farfurii generate (seed => aceeași compoziție mereu)
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const FOOD=['#e8dcc6','#b8462e','#efb27a','#6c7a4f','#2b201b','#f4efe6','#d98c5f','#7d2a35','#c9b27c','#ff5a36'];
+const BGS=['#d9d4cb','#1a1918','#c9b4a3','#bfc2b2','#e6e1d8','#2a2622','#b9a99a'];
+function blob(r,cx,cy,rad){const k=7+Math.floor(r()*4),pts=[];for(let i=0;i<k;i++){const a=i/k*Math.PI*2,rr=rad*(.65+r()*.45);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+ let d='';for(let i=0;i<k;i++){const p=pts[i],q=pts[(i+1)%k],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?'':`M${((pts[k-1][0]+p[0])/2).toFixed(1)} ${((pts[k-1][1]+p[1])/2).toFixed(1)}`)+`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`}return d+'Z'}
+function plate(seed,w=400,h=500,opt={}){
+ const r=rng(seed*9973),bg=opt.bg||BGS[Math.floor(r()*BGS.length)],dark=r()<.4,cx=w/2,cy=h/2,R=Math.min(w,h)*(opt.full?.48:.38),id='p'+seed+'_'+w;
+ const pc=dark?['#3a3632','#1c1a18']:['#ffffff','#e4dfd6'];
+ let s=`<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="${id}" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="${pc[0]}"/><stop offset="1" stop-color="${pc[1]}"/></radialGradient><filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${R*.06}"/></filter><filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0"/></filter></defs>`;
+ if(!opt.full)s+=`<rect width="${w}" height="${h}" fill="${bg}"/>`;
+ s+=`<circle cx="${cx+R*.06}" cy="${cy+R*.09}" r="${R}" fill="#000" opacity=".28" filter="url(#${id}s)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${id})"/><circle cx="${cx}" cy="${cy}" r="${R*.72}" fill="none" stroke="${dark?'#000':'#d6d0c6'}" stroke-opacity=".35" stroke-width="1"/>`;
+ const mode=Math.floor(r()*3),n=3+Math.floor(r()*4);
+ for(let i=0;i<n;i++){let x,y,rad;
+  if(mode===0){x=cx+(r()-.5)*R*.5;y=cy+(r()-.5)*R*.5;rad=R*(.1+r()*.16)}
+  else if(mode===1){const a=-.6+i/n*1.2;x=cx+Math.sin(a)*R*.45;y=cy-Math.cos(a)*R*.1+(i-n/2)*R*.12;rad=R*(.08+r()*.1)}
+  else{const a=i/n*Math.PI*2+r();x=cx+Math.cos(a)*R*.42;y=cy+Math.sin(a)*R*.42;rad=R*(.07+r()*.08)}
+  const c=FOOD[Math.floor(r()*FOOD.length)];
+  s+=`<path d="${blob(r,x+R*.02,y+R*.03,rad)}" fill="#000" opacity=".2"/><path d="${blob(r,x,y,rad)}" fill="${c}"/><path d="${blob(r,x-rad*.25,y-rad*.25,rad*.35)}" fill="#fff" opacity=".22"/>`}
+ const sc=FOOD[Math.floor(r()*FOOD.length)],dots=5+Math.floor(r()*8),a0=r()*6;
+ for(let i=0;i<dots;i++){const a=a0+i*.32,rr=R*(.55+r()*.08);s+=`<circle cx="${(cx+Math.cos(a)*rr).toFixed(1)}" cy="${(cy+Math.sin(a)*rr).toFixed(1)}" r="${(R*(.012+r()*.03)).toFixed(1)}" fill="${sc}"/>`}
+ for(let i=0;i<4+r()*6;i++){const x=cx+(r()-.5)*R*.9,y=cy+(r()-.5)*R*.9,a=r()*6,l=R*(.04+r()*.07);s+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)}q${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l*.2).toFixed(1)} ${(Math.cos(a)*l*1.6).toFixed(1)} ${(Math.sin(a)*l*1.6).toFixed(1)}" stroke="#5f7146" stroke-width="${(R*.012).toFixed(1)}" fill="none" stroke-linecap="round"/>`}
+ if(!opt.full)s+=`<rect width="${w}" height="${h}" filter="url(#${id}g)"/>`;
+ return s+'</svg>'}
+
+$('#hplate').innerHTML=plate(7,600,600,{full:1});
+$('#chefimg').innerHTML=plate(31,500,500,{bg:'#1a1918'});
+$('#ab1').innerHTML=plate(44,400,500,{bg:'#c9b4a3'});
+const MQ=['Sezon de iarnă','Opt momente','Iași','28 de locuri','Vinuri din Moldova','O singură seară'];
+$('#mq').innerHTML=[...MQ,...MQ,...MQ,...MQ].map(t=>`<span>${t}</span>`).join('');
+
+const COURSES=[
+ ['Pâine de secară, unt bătut','Untul e maturat 30 de zile și se servește cu sare afumată la fag.',3],
+ ['Păstrăv, sfeclă, hrean','Păstrăv de Hârlău curățat la rece, cu sfeclă coaptă în sare și spumă de hrean.',12],
+ ['Ciuperci de pădure, gălbenuș','Hribi și burete galben, cu gălbenuș confiat și cimbru de câmp.',19],
+ ['Varză, smântână, mărar','Sarmaua deconstruită: varză murată, orz și emulsie de smântână.',23],
+ ['Rață, gutui, ienupăr','Piept de rață maturat 14 zile, cu gutui coapte și jus de ienupăr.',27],
+ ['Brânză de burduf, miere de tei','Brânză din Bucovina maturată 9 luni, cu fagure și pâine prăjită.',33],
+ ['Măr, fân, iaurt','Măr copt în fân, cu înghețată de iaurt și crumble de ovăz.',41],
+ ['Dulciuri pentru drum','Bomboane de vișine, praline cu nucă și cafea de Bucovina.',52]];
+const ALC=[['Prânz de duminică','3 feluri din meniul de sezon, doar duminica','290 lei',61],['Ciupercile la vatră','Cu unt de cimbru și pâine de secară','95 lei',63],['Tartar de vită Angus','Cu gălbenuș afumat și capere de măcriș','120 lei',67],['Desertul zilei','În funcție de piață','65 lei',71]];
+const WINE=[['Fetească Albă, Cotnari','Alb sec, 2023','pahar 55 lei',81],['Busuioacă de Bohotin','Rose, 2024','pahar 60 lei',82],['Fetească Neagră, Odobești','Roșu sec, 2021','pahar 75 lei',83],['Grasă de Cotnari, vin dulce','Desert, 2019','pahar 70 lei',84]];
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII'];
+const SECT={'Degustare':COURSES.map((c,i)=>[c[0],c[1],ROMAN[i],c[2]]),'Prânz de duminică':ALC.map(a=>[a[0],a[1],a[2],a[3]]),'Vinuri':WINE.map(a=>[a[0],a[1],a[2],a[3]])};
+let sect='Degustare';
+const tabs=$('#tabs');
+tabs.innerHTML=Object.keys(SECT).map(k=>`<button type="button" aria-pressed="${k===sect}">${k}</button>`).join('');
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sect=b.textContent;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMenu()});
+function renderMenu(){const deg=sect==='Degustare';
+ $('#mlist').innerHTML=SECT[sect].map(([n,d,x,seed])=>`<div class="course" data-seed="${seed}"><span class="k">${deg?x:''}</span><div><h3>${n}</h3><p>${d}</p></div><span class="pr">${deg?'':x}</span></div>`).join('');
+ $$('#mlist .course').forEach((c,i)=>{c.classList.add('rv');c.style.transitionDelay=(i*.06)+'s';io.observe(c)})}
+
+$('#dishes').innerHTML=[[12,'Păstrăv, sfeclă, hrean','Al doilea moment'],[27,'Rață, gutui, ienupăr','Al cincilea moment'],[41,'Măr, fân, iaurt','Al șaptelea moment']].map(([s,n,k],i)=>`<article class="rv" style="transition-delay:${i*.12}s"><div class="img">${plate(s)}</div><h3>${n}</h3><span class="mute">${k}</span></article>`).join('');
+$('#ig').innerHTML=[19,23,52,33,61,7,82,44].map(s=>`<a href="#galerie" class="img rv" aria-label="Postare Instagram">${plate(s,400,400)}</a>`).join('');
+const GAL=[[12,'Păstrăv, sfeclă'],[19,'Ciuperci de pădure'],[23,'Varză, smântână'],[27,'Rață, gutui'],[33,'Brânză de burduf'],[41,'Măr, fân'],[52,'Dulciuri'],[63,'Ciuperci la vatră']];
+$('#car').innerHTML=GAL.map(([s,n],i)=>`<figure><div class="img">${plate(s)}</div><figcaption><span>${n}</span><span class="mute">${ROMAN[i]}</span></figcaption></figure>`).join('');
+$('#gg').innerHTML=[90,91,92,93].map(s=>`<div class="img rv">${plate(s,500,400)}</div>`).join('');
+const car=$('#car');const go=d=>{const f=car.querySelector('figure');car.scrollBy({left:d*(f.offsetWidth+16),behavior:'smooth'})};
+$('#cp').addEventListener('click',()=>go(-1));$('#cn').addEventListener('click',()=>go(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+$('#values').innerHTML=[['Sezon','Gătim doar ce e în sezon. Când se termină un ingredient, se schimbă și farfuria.'],['Oameni','Știm pe nume fiecare producător și îi plătim corect, la timp.'],['Fără risipă','Cojile devin fermentate, oasele devin sosuri, pâinea de ieri devine desert.']].map(([t,d])=>`<div style="background:#0d0d0c"><b style="color:#efece6">${t}</b><span style="color:#8f8b83">${d}</span></div>`).join('');
+$('#evlist').innerHTML=[['12','decembrie','Cină cu bucătar invitat','Chef Ana Rusu și un bucătar invitat din Cluj gătesc împreună un meniu de 10 momente.','890 lei'],['19','decembrie','Seara vinificatorilor','Patru crame mici din Moldova, patru vinuri și patru farfurii gândite pentru ele.','560 lei'],['31','decembrie','Revelion la masa lungă','Meniu de 12 momente, șampanie la miezul nopții și muzică live.','1.900 lei'],['14','februarie','Ziua îndrăgostiților','Un singur serviciu, doar mese pentru doi, cu meniu special.','1.600 lei / cuplu']].map(([d,m,t,x,p])=>`<div class="ev rv"><div class="d">${d}<small>${m}</small></div><div><h3>${t}</h3><p>${x}</p></div><div class="row"><span style="white-space:nowrap">${p}</span><a class="btn lt" href="#rezervari"><span>Rezervă</span></a></div></div>`).join('')+'<p style="color:#6b6862;font-size:13px;margin-top:30px">Evenimente, date și prețuri demonstrative.</p>';
+
+// împărțire text în cuvinte animate
+$$('[data-split]').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const o=document.createElement('span');o.className='w';const i=document.createElement('span');i.textContent=w;o.append(i);f.append(o)});c.replaceWith(f)}else walk(c)})};walk(el);
+ el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*.07)+'s')});
+
+// apariție la derulare
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+$$('.rv,.split-t').forEach(el=>io.observe(el));
+renderMenu();
+
+// previzualizare la hover în meniu
+const peek=$('#peek');let px=0,py=0,tx=0,ty=0;
+$('#mlist').addEventListener('mouseover',e=>{const c=e.target.closest('.course');if(!c)return;if(peek.dataset.s!==c.dataset.seed){peek.dataset.s=c.dataset.seed;peek.innerHTML=plate(+c.dataset.seed)}peek.classList.add('on')});
+$('#mlist').addEventListener('mouseleave',()=>peek.classList.remove('on'));
+
+// cursor + parallax
+const cur=$('#cur'),hp=$('#hplate');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+document.addEventListener('mouseover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.course,.img')));
+const tick=()=>{cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px)`;
+ tx+=(mx-tx)*.12;ty+=(my-ty)*.12;peek.style.transform=`translate(${tx+24}px,${ty-140}px)`;
+ if(!reduce){hp.style.transform=`translate(${(mx/innerWidth-.5)*-30}px,${(my/innerHeight-.5)*-30}px)`}
+ requestAnimationFrame(tick)};
+if(!reduce)tick();
+
+// rezervare în 3 pași
+const pad=n=>String(n).padStart(2,'0');
+const ZILE=['Dum','Lun','Mar','Mie','Joi','Vin','Sâm'],LUNI=['ian','feb','mar','apr','mai','iun','iul','aug','sep','oct','nov','dec'],LUNI2=['ianuarie','februarie','martie','aprilie','mai','iunie','iulie','august','septembrie','octombrie','noiembrie','decembrie'];
+let ppl=2,day=null,hour=null;
+const base=new Date();base.setHours(0,0,0,0);
+const days=Array.from({length:14},(_,i)=>{const d=new Date(base);d.setDate(d.getDate()+i+1);return d});
+$('#days').innerHTML=days.map((d,i)=>{const closed=d.getDay()===1||d.getDay()===2;return `<button type="button" data-i="${i}" aria-pressed="false" ${closed?'disabled':''}>${ZILE[d.getDay()]} ${d.getDate()}<small>${LUNI[d.getMonth()]}</small></button>`}).join('');
+const hoursFor=d=>d.getDay()===0?['13:00','13:30','14:00','14:30']:['19:00','19:30','20:00','20:30','21:00'];
+const renderHours=()=>{const hs=day===null?hoursFor(new Date(2026,0,7)):hoursFor(days[day]);if(!hs.includes(hour))hour=null;$('#hours').innerHTML=hs.map(h=>`<button type="button" aria-pressed="${h===hour}">${h}</button>`).join('')};renderHours();
+$('#days').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=+b.dataset.i;$$('#days button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderHours()});
+$('#hours').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hour=b.textContent;$$('#hours button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const setP=v=>{ppl=Math.max(1,Math.min(8,v));$('#ppl').textContent=ppl};
+$('#minus').addEventListener('click',()=>setP(ppl-1));$('#plus').addEventListener('click',()=>setP(ppl+1));
+const showStep=n=>{$$('.step').forEach(s=>s.classList.toggle('on',s.dataset.s==n));$$('.steps i').forEach((s,i)=>s.classList.toggle('on',i<n))};
+const summary=()=>{const d=days[day];return `${ppl} ${ppl===1?'persoană':'persoane'} · ${ZILE[d.getDay()]} ${d.getDate()} ${LUNI2[d.getMonth()]}, ora ${hour}`};
+$('#next1').addEventListener('click',()=>{if(day===null||!hour){$('#e1').textContent=day===null?'Alege ziua.':'Alege ora.';return}$('#e1').textContent='';$('#sum1').textContent=summary();showStep(2);$('#f-name').focus()});
+$('#back2').addEventListener('click',()=>showStep(1));
+const err=(el,m)=>{el.parentElement.querySelector('.err').textContent=m||'';el.setAttribute('aria-invalid',!!m);return !m};
+$('#res').addEventListener('submit',e=>{e.preventDefault();
+ const n=$('#f-name'),t=$('#f-tel'),m=$('#f-mail');
+ const ok=[err(n,n.value.trim().length>1?'':'Scrie numele.'),err(t,/^\+?\d{9,13}$/.test(t.value.replace(/[\s.-]/g,''))?'':'Număr de telefon invalid.'),err(m,/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())?'':'Adresă de e-mail invalidă.')];
+ if(ok.includes(false)){$('#res [aria-invalid=true]').focus();return}
+ $('#okname').textContent=n.value.trim().split(/\s+/)[0];$('#okmail').textContent=m.value.trim();$('#sum2').textContent=summary();showStep(3)});
+$('#again').addEventListener('click',()=>{$('#res').reset();day=null;hour=null;setP(2);$$('#days button').forEach(x=>x.setAttribute('aria-pressed','false'));renderHours();showStep(1)});
+
+// rutare + cortină
+const VIEWS=['acasa','meniu','despre','galerie','evenimente','rezervari','contact'];
+const curtain=$('#curtain'),mnav=$('#mnav'),burger=$('#burger');
+const show=v=>{$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+ $$('#v-'+v+' .rv,#v-'+v+' .split-t').forEach(el=>{el.classList.remove('in');io.unobserve(el);io.observe(el)});scrollTo(0,0)};
+let first=true;
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'acasa';
+ mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');peek.classList.remove('on');
+ if(first||reduce){first=false;show(v);return}
+ curtain.className='curtain in';setTimeout(()=>{show(v);curtain.className='curtain out';setTimeout(()=>curtain.className='curtain',600)},560)}
+addEventListener('hashchange',route);route();
+burger.addEventListener('click',()=>{mnav.classList.add('open');burger.setAttribute('aria-expanded','true')});
+$('#mx').addEventListener('click',()=>{mnav.classList.remove('open');burger.setAttribute('aria-expanded','false')});
+
+// intro
+const intro=$('#intro');setTimeout(()=>{intro.classList.add('go');setTimeout(()=>intro.remove(),1100)},reduce?0:1300);
+}
+</script>
+</body>
+</html>
